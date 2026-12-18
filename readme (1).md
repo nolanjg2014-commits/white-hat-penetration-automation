@@ -6,23 +6,19 @@ generate post-exploitation.
 
 ## Dependencies
 
-    sudo apt install -y python3 curl unzip sqlmap hydra sshpass redis-tools
-    sudo gem install wpscan git-dumper
-
+   sudo apt install -y python3 curl unzip sqlmap hydra sshpass redis-tools
 Only python3 is required. Steps whose tool is missing are skipped and logged.
 
 ## Install
 
-    chmod +x whpa
-    sudo install -m 0755 whpa /usr/local/bin/whpa
+extract all the files from the zip and upload the folder to Linux files
+than go to Linux terminal and runs this command:cd ~/whpa make sure the folder is name whpa then run ls to make sure your in the right place
+it should say whps.py and readme (1).md ..
 
 ## Use
 
-    whp scan https://target.tld --full
-    whpa plan whp-results/target.tld-*/scan.json     # dry run, ordered plan
-    whpa run  whp-results/target.tld-*/scan.json     # confirm each step
-    whpa run  whp-results/target.tld-*/scan.json --auto
-    whpa report whp-results/target.tld-*/scan.json
+    python3 whpa.py plan whp-results/example.com-*/scan.json #it shows you the plan and you can make sure you want to proceed 
+    python3 whpa.py run whp-results/example.com-*/scan.json --auto # actually runs the attack may take a while
 
 ## Attack order
 
